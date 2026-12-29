@@ -5,7 +5,7 @@
       <div class="body-head-left">
         <div id="sub">PORTFOLIO DE PROJETS</div>
         <div id="title">{{ counted.length }} projets, du papier à la mise en production</div>
-        <div id="description">Étudiant en BTS SIO SLAM à Nantes, je recherche une alternance en développement back-end. J'ai conçu et mis en production Orisio, un portail logistique multi-clients, et mené des projets scolaires et personnels. Voici ce que j'ai codé, avec pour chacun ma part de travail et celle de l'IA.</div>
+        <div id="description">Étudiant en BTS SIO SLAM à Nantes, je recherche une alternance en développement back-end. J'ai conçu Orisio, un portail logistique multi-clients actuellement en test, et mené des projets scolaires et personnels. Voici ce que j'ai codé, avec pour chacun ma part de travail et celle de l'IA.</div>
         <div class="contacts">
           <RouterLink class="contact" to="/a-propos">À propos et contact</RouterLink>
           <a class="contact" href="https://github.com/Progress-cmd">Mon GitHub</a>
