@@ -7,6 +7,12 @@
         Les projets principaux sont mis en avant sur l'accueil. Cette page les liste tous,
         y compris les plus anciens ou les plus modestes. Une ligne cliquable mène à une page détaillée.
       </div>
+      <dl class="ia-legend">
+        <div v-for="(niveau, key) in niveauxIa" :key="key">
+          <dt>{{ niveau.label }}</dt>
+          <dd>{{ niveau.description }}</dd>
+        </div>
+      </dl>
     </div>
 
     <div class="table-wrap">
@@ -16,6 +22,7 @@
             <th>Projet</th>
             <th>Type</th>
             <th>État</th>
+            <th>Part de l'IA</th>
             <th>Technologies</th>
             <th>Période</th>
             <th>Liens</th>
@@ -32,13 +39,17 @@
               <RouterLink v-if="hasDetail(project)" :to="'/projects/' + project.slug" @click.stop>
                 {{ project.name }}
               </RouterLink>
-              <span v-else>{{ project.name }}</span>
+              <template v-else>
+                <span>{{ project.name }}</span>
+                <span class="line-description">{{ project.description }}</span>
+              </template>
             </td>
             <td data-label="Type">{{ project.projectType || '—' }}</td>
             <td data-label="État">
               <span v-if="project.state" class="state">{{ project.state }}</span>
               <span v-else>—</span>
             </td>
+            <td data-label="Part de l'IA">{{ etiquetteIa(project) || '—' }}</td>
             <td class="tags-cell" data-label="Technologies">
               <template v-if="project.tags && project.tags.length">
                 <span class="tag" v-for="(tag, i) in project.tags" :key="i">{{ tag }}</span>
@@ -61,6 +72,7 @@
 <script setup>
 import { RouterLink, useRouter } from 'vue-router'
 import { projects } from '../data/projects.js'
+import { etiquetteIa, niveauxIa } from '../data/ia.js'
 
 const router = useRouter()
 
@@ -99,6 +111,38 @@ const goTo = (slug) => router.push('/projects/' + slug)
   line-height: 1.6;
   font-size: 0.95rem;
   max-width: 720px;
+}
+
+.ia-legend {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1rem 2rem;
+  margin: 1rem 0 0 0;
+}
+
+.ia-legend dt {
+  color: var(--font-sub);
+  font-size: 0.8rem;
+  font-weight: 700;
+  margin-bottom: 0.25rem;
+}
+
+.ia-legend dd {
+  color: var(--font-sub2);
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin: 0;
+}
+
+.line-description {
+  display: block;
+  margin-top: 0.3rem;
+  max-width: 260px;
+  color: var(--font-sub2);
+  font-size: 0.78rem;
+  font-weight: 400;
+  line-height: 1.5;
+  white-space: normal;
 }
 
 .table-wrap {

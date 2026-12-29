@@ -2,6 +2,7 @@
     <RouterLink class="project" :to="'/projects/' + slug">
         <div class="project-head">
             <div class="title">{{ name }}</div>
+            <div class="ia" v-if="ia">{{ ia }}</div>
             <div class="description">{{ description }}</div>
             <div class="tags">
                 <div class="tag" v-for="(tag, index) in tags" :key="index">{{ tag }}</div>
@@ -20,6 +21,7 @@ const props = defineProps({
     description:String,
     tags:Array,
     state:String,
+    ia:String,
     sourceUrl:String,
     demoUrl:String,
     slug:String
@@ -54,6 +56,11 @@ import { RouterLink } from 'vue-router'
     font-size: 1.1rem;
     color: var(--font-main);
     font-weight: 700;
+}
+
+.ia {
+    color: var(--font-main2);
+    font-size: 0.75rem;
 }
 
 .description {
