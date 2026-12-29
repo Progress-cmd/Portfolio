@@ -80,6 +80,7 @@ function closeLightbox() { lightboxOpen.value = false }
 
 <style scoped>
 .carousel {
+    overflow-x: clip; /* les images cachées dépassent de l'écran sur mobile */
     display: flex;
     flex-direction: column;
     gap: 1.25rem;
