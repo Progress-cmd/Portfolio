@@ -1,11 +1,11 @@
 <template>
   <header>
     <div class="header-left">
-      <RouterLink to="/" class="brand"><b>Progress</b></RouterLink>
+      <RouterLink to="/" class="brand"><b>Francis Haspot</b></RouterLink>
       <nav class="breadcrumbs">
         <RouterLink v-for="(crumb, index) in breadcrumbs" :key="index" :to="crumb.path" class="crumb">{{ crumb.label }}</RouterLink>
       </nav>
-      <span>| développement applicatif</span>
+      <span>| développement back-end</span>
     </div>
     <div class="header-right">
       <RouterLink to="/a-propos" class="about-link">À propos</RouterLink>

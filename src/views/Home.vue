@@ -4,8 +4,8 @@
       <!-- Colonne gauche : texte -->
       <div class="body-head-left">
         <div id="sub">PORTFOLIO DE PROJETS</div>
-        <div id="title">{{ projects.length }} projets, du papier à la mise en production</div>
-        <div id="description">Étudiant en BTS SIO SLAM à Nantes, je recherche une alternance en développement logiciel. Voici mes projets personnels, scolaires et professionnels, avec pour chacun ma part de travail et celle de l'IA.</div>
+        <div id="title">{{ counted.length }} projets, du papier à la mise en production</div>
+        <div id="description">Étudiant en BTS SIO SLAM à Nantes, je recherche une alternance en développement back-end. J'ai conçu et mis en production Orisio, un portail logistique multi-clients, et mené des projets scolaires et personnels. Voici ce que j'ai codé, avec pour chacun ma part de travail et celle de l'IA.</div>
         <div class="contacts">
           <RouterLink class="contact" to="/a-propos">À propos et contact</RouterLink>
           <a class="contact" href="https://github.com/Progress-cmd">Mon GitHub</a>
@@ -32,14 +32,16 @@ import { RouterLink } from 'vue-router'
 import { projects } from '../data/projects.js'
 import { etiquetteIa } from '../data/ia.js'
 
-const featuredProjects = projects.slice(0, 3)
+const featuredProjects = projects.slice(0, 5)
 
 // Calculés depuis la liste, pour rester justes à chaque ajout.
-const count = (test) => projects.filter(test).length
+// Ce site n'est pas compté parmi les projets.
+const counted = projects.filter(p => p.slug !== 'portfolio')
+const count = (test) => counted.filter(test).length
 const stats = [
-  { number: count(p => !['Archivé', 'Terminé'].includes(p.state)), label: 'projets actifs ou en cours' },
-  { number: count(p => p.ia === 'main'), label: 'projets codés main' },
-  { number: count(p => p.projectType !== 'Projet personnel'), label: 'projets scolaires ou professionnels' }
+  { number: count(p => !['Archivé', 'Terminé'].includes(p.state)), label: 'en cours (actifs ou en développement)' },
+  { number: count(p => p.ia === 'main'), label: 'codés main' },
+  { number: count(p => p.projectType !== 'Projet personnel'), label: 'scolaires ou professionnels' }
 ]
 </script>
 

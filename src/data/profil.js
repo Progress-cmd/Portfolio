@@ -1,13 +1,13 @@
 // Mes informations, affichées sur la page « À propos » et en tête de l'export PDF.
 // Un champ vide ("" ou []) ne s'affiche pas. Tout ce qui est rempli ici est public.
 export const profil = {
-    nom: "Progress",
-    titre: "Étudiant en BTS SIO SLAM, à la recherche d'une alternance en développement logiciel",
+    nom: "Francis Haspot",
+    titre: "Étudiant en BTS SIO SLAM, à la recherche d'une alternance en développement back-end",
 
     // Quelques phrases de présentation. Markdown accepté.
     presentation: "",
 
-    recherche: "Alternance en développement logiciel",
+    recherche: "Alternance en développement back-end",
     disponibilite: "",      // ex. "À partir de septembre 2027"
     rythme: "",             // ex. "1 semaine en cours, 1 semaine en entreprise"
     ville: "Nantes",

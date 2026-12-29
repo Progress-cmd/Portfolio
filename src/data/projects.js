@@ -1,7 +1,7 @@
-// Ordre d'affichage : les trois premiers sont mis en avant sur l'accueil.
+// Ordre d'affichage : les cinq premiers sont mis en avant sur l'accueil.
 // Un projet a sa page dès qu'il a un `contexte`. Champs texte : Markdown accepté.
 export const projects = [
-    // ===== Projets principaux =====
+    // ===== Projets avec une page =====
     {
         name: "Orisio",
         slug: "orisio",
@@ -62,37 +62,6 @@ export const projects = [
 
         screenshots: ["/img/unison/1.webp", "/img/unison/2.webp", "/img/unison/3.webp", "/img/unison/4.webp", "/img/unison/5.webp", "/img/unison/6.webp"]
     },
-    {
-        name: "NewGate",
-        slug: "newgate",
-        description: "Une suite collaborative libre et auto-hébergée : fichiers, documents, agenda, contacts et mail, pour garder la main sur mes données.",
-        state: "En développement",
-        ia: "pilote",
-
-        languages: ["TypeScript", "SQL"],
-        tools: ["React", "Fastify", "PostgreSQL", "Keycloak", "Docker"],
-        tags: ["TypeScript", "React", "PostgreSQL", "Docker"],
-
-        sourceUrl: "https://github.com/Progress-cmd/newgate",
-        demoUrl: null,
-
-        projectType: "Projet personnel",
-        role: "Cadrage, décisions, direction des agents IA",
-        team: "1, avec des agents IA",
-        periodLabel: "Décembre 2026 → en cours",
-
-        maPart: "Les agents IA écrivent le code. Je fixe le cadre et la direction, puis je valide ou refuse ce qu'ils proposent.",
-
-        contexte: "Je voulais savoir s'il était possible de refaire, à mon échelle, les outils qu'on utilise tous les jours chez Google ou Microsoft. Le but n'est pas d'apprendre un langage, mais de m'en servir vraiment : **posséder mes données**, savoir ce qu'on en fait, et pouvoir ajouter une fonction le jour où j'en ai envie.",
-        ceQueJaiConstruit: "- **Fichiers**, l'application la plus aboutie : partage, recherche, aperçu, analyse antivirus, édition des documents Office et Markdown\n- **Agenda** et **contacts**, synchronisables avec un téléphone. L'agenda s'améliore encore\n- **Mail** : il fonctionne, mais il me reste des problèmes à régler\n\nNewGate tourne aujourd'hui sur un serveur chez moi.",
-        choixTechniques: "J'ai passé beaucoup de temps à **cadrer avant de coder**. Huit agents ont chacun leur domaine, dont l'architecture, la sécurité, le juridique et la qualité. Ils me remontent les choix à faire, et chaque décision est consignée dans un registre qui en compte plus de 130.\n\nLe chat et la visio étaient prévus. **Je les ai retirés** : je n'ai pas besoin de faire des réunions, et ce gros morceau éloignait le projet de son but.\n\nCôté technique, NewGate assemble des briques libres éprouvées (Keycloak pour les comptes, Stalwart pour le mail et l'agenda, Collabora pour les documents) derrière une seule interface. Le code est découpé en modules, et chaque modification passe par des tests et des contrôles de sécurité automatiques.",
-        ceQueJaiAppris: "À **gérer une équipe**, même faite d'agents. Elle se disperse parfois, et la direction qu'elle propose n'est pas toujours la bonne. Un projet bien cadré dès le départ peut aller loin, et vite.",
-        prochainesEvolutions: "Fiabiliser le mail, compléter l'agenda, puis passer du serveur de la maison à un vrai VPS.",
-
-        screenshots: ["/img/newgate/1.webp", "/img/newgate/2.webp", "/img/newgate/3.webp", "/img/newgate/4.webp", "/img/newgate/5.webp"]
-    },
-
-    // ===== Pages courtes =====
     {
         name: "Minecraft",
         slug: "minecraft",
@@ -178,6 +147,35 @@ export const projects = [
         ceQueJaiConstruit: "Le labyrinthe, les déplacements, le score, les vies et les bonus, avec quatre fantômes qui sortent l'un après l'autre.",
 
         screenshots: ["/img/pacman/1.webp", "/img/pacman/2.webp"]
+    },
+    {
+        name: "NewGate",
+        slug: "newgate",
+        description: "Une suite collaborative libre et auto-hébergée : fichiers, documents, agenda, contacts et mail, pour garder la main sur mes données.",
+        state: "En développement",
+        ia: "pilote",
+
+        languages: ["TypeScript", "SQL"],
+        tools: ["React", "Fastify", "PostgreSQL", "Keycloak", "Docker"],
+        tags: ["TypeScript", "React", "PostgreSQL", "Docker"],
+
+        sourceUrl: "https://github.com/Progress-cmd/newgate",
+        demoUrl: null,
+
+        projectType: "Projet personnel",
+        role: "Cadrage, décisions, direction des agents IA",
+        team: "1, avec des agents IA",
+        periodLabel: "Décembre 2026 → en cours",
+
+        maPart: "Les agents IA écrivent le code. Je fixe le cadre et la direction, puis je valide ou refuse ce qu'ils proposent.",
+
+        contexte: "Je voulais savoir s'il était possible de refaire, à mon échelle, les outils qu'on utilise tous les jours chez Google ou Microsoft. Le but n'est pas d'apprendre un langage, mais de m'en servir vraiment : **posséder mes données**, savoir ce qu'on en fait, et pouvoir ajouter une fonction le jour où j'en ai envie.",
+        ceQueJaiConstruit: "- **Fichiers**, l'application la plus aboutie : partage, recherche, aperçu, analyse antivirus, édition des documents Office et Markdown\n- **Agenda** et **contacts**, synchronisables avec un téléphone. L'agenda s'améliore encore\n- **Mail** : il fonctionne, mais il me reste des problèmes à régler\n\nNewGate tourne aujourd'hui sur un serveur chez moi.",
+        choixTechniques: "J'ai passé beaucoup de temps à **cadrer avant de coder**. Huit agents ont chacun leur domaine, dont l'architecture, la sécurité, le juridique et la qualité. Ils me remontent les choix à faire, et chaque décision est consignée dans un registre qui en compte plus de 130.\n\nLe chat et la visio étaient prévus. **Je les ai retirés** : je n'ai pas besoin de faire des réunions, et ce gros morceau éloignait le projet de son but.\n\nCôté technique, NewGate assemble des briques libres éprouvées (Keycloak pour les comptes, Stalwart pour le mail et l'agenda, Collabora pour les documents) derrière une seule interface. Le code est découpé en modules, et chaque modification passe par des tests et des contrôles de sécurité automatiques.",
+        ceQueJaiAppris: "À **gérer une équipe**, même faite d'agents. Elle se disperse parfois, et la direction qu'elle propose n'est pas toujours la bonne. Un projet bien cadré dès le départ peut aller loin, et vite.",
+        prochainesEvolutions: "Fiabiliser le mail, compléter l'agenda, puis passer du serveur de la maison à un vrai VPS.",
+
+        screenshots: ["/img/newgate/1.webp", "/img/newgate/2.webp", "/img/newgate/3.webp", "/img/newgate/4.webp", "/img/newgate/5.webp"]
     },
     {
         name: "Conway's Game of Life",
