@@ -4,6 +4,8 @@
         <div class="meta">
             <div class="state" v-if="project.state">{{ project.state }}</div>
 
+            <div class="state ia" v-if="ia">{{ ia }}</div>
+
             <div class="badges" v-if="(project.languages && project.languages.length) || (project.tools && project.tools.length)">
                 <span class="badge" v-for="(language, index) in project.languages" :key="'lang-' + index">{{ language }}</span>
                 <span class="badge" v-for="(tool, index) in project.tools" :key="'tool-' + index">{{ tool }}</span>
@@ -41,22 +43,14 @@
                     </div>
                 </dl>
 
-                <div class="extras" v-if="project.anecdote || project.funFact || project.bilan || project.transparence">
+                <div class="extras" v-if="project.maPart || project.anecdote">
+                    <div class="extra" v-if="project.maPart">
+                        <dt>Ma part et celle de l'IA</dt>
+                        <dd>{{ project.maPart }}</dd>
+                    </div>
                     <div class="extra" v-if="project.anecdote">
                         <dt>Anecdote</dt>
                         <dd>{{ project.anecdote }}</dd>
-                    </div>
-                    <div class="extra" v-if="project.funFact">
-                        <dt>Fun fact</dt>
-                        <dd>{{ project.funFact }}</dd>
-                    </div>
-                    <div class="extra" v-if="project.bilan">
-                        <dt>Bilan</dt>
-                        <dd>{{ project.bilan }}</dd>
-                    </div>
-                    <div class="extra" v-if="project.transparence">
-                        <dt>Transparence</dt>
-                        <dd>{{ project.transparence }}</dd>
                     </div>
                 </div>
             </div>
@@ -64,34 +58,14 @@
         <section v-if="project.screenshots && project.screenshots.length > 0">
             <ScreeshotCarousel :screenshots="project.screenshots"></ScreeshotCarousel>
         </section>
-        <section class="contexte">
-            <h2>Contexte</h2>
-            <div class="section-text" v-html="renderMd(project.contexte)"></div>
-        </section>
-        <section class="ceQueJaiConstruit">
-            <h2>Ce que j'ai construit</h2>
-            <div class="section-text" v-html="renderMd(project.ceQueJaiConstruit)"></div>
-        </section>
-        <section class="choixTechniques">
-            <h2>Choix techniques</h2>
-            <div class="section-text" v-html="renderMd(project.choixTechniques)"></div>
-        </section>
-        <section class="ceQueJaiAppris">
-            <h2>Ce que j'ai appris</h2>
-            <div class="section-text" v-html="renderMd(project.ceQueJaiAppris)"></div>
-        </section>
-        <section class="architecture" v-if="project.architecture">
-            <h2>Architecture</h2>
-            <div class="section-text" v-html="renderMd(project.architecture)"></div>
+        <section v-for="section in sections" :key="section.title">
+            <h2>{{ section.title }}</h2>
+            <div class="section-text" v-html="renderMd(section.text)"></div>
         </section>
         <section class="codeSnippet" v-if="project.codeSnippet">
             <h2>Extrait de code</h2>
             <div class="section-text" v-if="project.codeSnippetIntro" v-html="renderMd(project.codeSnippetIntro)"></div>
             <pre class="code-block"><code>{{ project.codeSnippet }}</code></pre>
-        </section>
-        <section class="prochainesEvolutions" v-if="project.prochainesEvolutions">
-            <h2>Prochaines évolutions</h2>
-            <div class="section-text" v-html="renderMd(project.prochainesEvolutions)"></div>
         </section>
     </div>
     <div v-else>Projet introuvable</div>
@@ -100,11 +74,22 @@
 <script setup>
 import { useRoute } from 'vue-router';
 import { projects } from '@/data/projects';
+import { etiquetteIa } from '@/data/ia';
 import { marked } from 'marked'
 import ScreeshotCarousel from '@/components/ScreenshotCarousel.vue'
 
 const route = useRoute()
 const project = projects.find(project => project.slug === route.params.slug)
+const ia = project && etiquetteIa(project)
+
+// Seules les sections remplies s'affichent : une page courte n'en a que deux.
+const sections = project ? [
+    { title: 'Contexte', text: project.contexte },
+    { title: 'Ce que ça fait', text: project.ceQueJaiConstruit },
+    { title: 'Choix techniques', text: project.choixTechniques },
+    { title: "Ce que j'ai appris", text: project.ceQueJaiAppris },
+    { title: 'La suite', text: project.prochainesEvolutions }
+].filter(section => section.text) : []
 
 function renderMd(text) { return marked(text) } 
 </script>
@@ -143,6 +128,12 @@ h1 {
     border: 1px solid var(--font-sub);
     border-radius: 5px;
     padding: 3px 10px;
+}
+
+.state.ia {
+    color: var(--font-main);
+    border-color: var(--border);
+    text-transform: none;
 }
 
 .badges {

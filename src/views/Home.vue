@@ -4,8 +4,9 @@
       <!-- Colonne gauche : texte -->
       <div class="body-head-left">
         <div id="sub">PORTFOLIO DE PROJETS</div>
-        <div id="title">Neuf projets, du papier à la mise en production</div>
-        <div id="description">Étudiant en informatique. Ce portfolio a pour objectif de vous montrer l'étendue des principaux projets que j'ai réalisé, aussi bien personnellement que professionnellement et individuellement que par équipe</div>
+        <div id="title">{{ projects.length }} projets, du papier à la mise en production</div>
+        <div id="description">Étudiant en BTS SIO SLAM à Nantes, je recherche une alternance en développement logiciel. Voici mes projets personnels, scolaires et professionnels, avec pour chacun ma part de travail et celle de l'IA.</div>
+        <a class="contact" href="https://github.com/Progress-cmd">Mon GitHub</a>
       </div>
 
 
@@ -15,7 +16,7 @@
       </div>
     </div>
     <div class="body-body">
-      <ProjectCard v-for="(project, index) in featuredProjects" :key="index" :name="project.name" :description="project.description" :tags="project.tags" :state="project.state" :sourceUrl="project.sourceUrl" :demoUrl="project.demoUrl" :slug="project.slug"></ProjectCard>
+      <ProjectCard v-for="(project, index) in featuredProjects" :key="index" :name="project.name" :description="project.description" :tags="project.tags" :state="project.state" :ia="etiquetteIa(project)" :sourceUrl="project.sourceUrl" :demoUrl="project.demoUrl" :slug="project.slug"></ProjectCard>
     </div>
     <RouterLink to="/projects" class="all-projects-link">Voir tous les projets →</RouterLink>
   </div>
@@ -26,10 +27,17 @@ import StatBlock from '@/components/StatBlock.vue'
 import ProjectCard from '@/components/ProjectCard.vue'
 import { RouterLink } from 'vue-router'
 import { projects } from '../data/projects.js'
+import { etiquetteIa } from '../data/ia.js'
 
 const featuredProjects = projects.slice(0, 3)
 
-const stats = [{ number: 8, label: 'projets livrés' }, { number: 4, label: 'usages réels' }, { number: 8, label: 'projets d\'apprentissages' }]
+// Calculés depuis la liste, pour rester justes à chaque ajout.
+const count = (test) => projects.filter(test).length
+const stats = [
+  { number: count(p => !['Archivé', 'Terminé'].includes(p.state)), label: 'projets actifs ou en cours' },
+  { number: count(p => p.ia === 'main'), label: 'projets codés main' },
+  { number: count(p => p.projectType !== 'Projet personnel'), label: 'projets scolaires ou professionnels' }
+]
 </script>
 
 <style scoped>
@@ -69,6 +77,19 @@ const stats = [{ number: 8, label: 'projets livrés' }, { number: 4, label: 'usa
   color: var(--font-sub2);
   line-height: 1.6;
   font-size: 0.95rem;
+}
+
+.contact {
+  align-self: flex-start;
+  color: var(--font-sub);
+  font-size: 0.9rem;
+  text-decoration: none;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 2px;
+}
+
+.contact:hover {
+  border-bottom-color: var(--font-sub);
 }
 
 .body-head-right {
