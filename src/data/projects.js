@@ -129,30 +129,82 @@ export const projects = [
         screenshots: ["/img/minecraft/1.png", "/img/minecraft/2.png", "/img/minecraft/3.png", "/img/minecraft/4.png", "/img/minecraft/5.png", "/img/minecraft/6.png"]
     },
     {
-        name: "Arcade",
-        slug: "arcade",
-        description: "Une salle de jeux de cartes en ligne, pour jouer en famille malgré la distance.",
-        state: "Actif",
-        ia: "pilote",
+        name: "EpsinkArena",
+        slug: "epsinkarena",
+        description: "Un portail de gestion de tournois de jeux, réalisé pour le BTS.",
+        state: "En développement",
+        ia: "main",
 
-        languages: ["PHP", "JavaScript"],
-        tools: [],
-        tags: ["PHP", "JS"],
+        languages: ["PHP", "Twig", "SQL"],
+        tools: ["Symfony", "MariaDB", "Docker"],
+        tags: ["PHP", "Symfony", "MariaDB"],
 
-        sourceUrl: "https://github.com/Progress-cmd/Arcade.git",
+        sourceUrl: "https://github.com/Progress-cmd/SLAM_EpsinkArena",
+        demoUrl: null,
+
+        projectType: "Projet scolaire",
+        role: "Conception et développement",
+        team: "1",
+        periodLabel: "Décembre 2026 → en cours",
+
+        maPart: "J'écris le code. L'IA a seulement servi, au départ, à vérifier la cohérence de la conception.",
+
+        contexte: "Le but : gérer des tournois du début à la fin, des inscriptions des équipes au tableau des matchs.",
+        ceQueJaiConstruit: "La **conception**, la **base de données** et la **connexion** sont faites. Restent les écrans de gestion des tournois, puis un client de bureau en Java.",
+        choixTechniques: "La **gestion de projet** est au cœur du développement. Le travail est découpé en **user stories**, suivies sur GitHub. Chacune a sa **branche**, ses commits qui la citent, puis une pull request avant de rejoindre la branche principale.",
+
+        screenshots: ["/img/epsinkarena/2.webp", "/img/epsinkarena/3.webp", "/img/epsinkarena/1.webp"]
+    },
+    {
+        name: "Pacman",
+        slug: "pacman",
+        description: "Le classique de l'arcade, recréé à deux en C++.",
+        state: "Archivé",
+        ia: "main",
+
+        languages: ["C++"],
+        tools: ["SFML"],
+        tags: ["C++", "SFML"],
+
+        sourceUrl: "https://github.com/Progress-cmd/Pacman.git",
+        demoUrl: null,
+
+        projectType: "Projet scolaire",
+        role: "Développement, tâches réparties à deux",
+        team: "2",
+        periodLabel: "Février 2026 → Mars 2026",
+
+        contexte: "Un projet de cours en binôme, où nous nous sommes réparti les tâches.",
+        ceQueJaiConstruit: "Le labyrinthe, les déplacements, le score, les vies et les bonus, avec quatre fantômes qui sortent l'un après l'autre.",
+
+        screenshots: ["/img/pacman/1.webp", "/img/pacman/2.webp"]
+    },
+    {
+        name: "Conway's Game of Life",
+        slug: "gameoflife",
+        description: "Le jeu de la vie de Conway : deux règles simples, et des formes qui naissent, bougent et disparaissent.",
+        state: "Archivé",
+        ia: "main",
+
+        languages: ["Python"],
+        tools: ["Tkinter"],
+        tags: ["Python"],
+
+        sourceUrl: null,
         demoUrl: null,
 
         projectType: "Projet personnel",
-        role: "Idée, choix, tests",
+        role: "Développement complet",
         team: "1",
-        periodLabel: "Octobre 2026 → en cours",
+        periodLabel: "31 juillet → 1er août 2026",
+        timeSpent: "Moins de 10 heures",
 
-        maPart: "L'IA écrit l'essentiel du code. Je choisis les jeux et je décide de la direction.",
+        maPart: "J'ai codé avec la documentation et les forums. L'IA m'a débloqué deux fois : sur la boucle d'affichage et sur le mode édition.",
 
-        contexte: "Je l'ai créée pour jouer en famille quand on est séparés par la distance. Un lien suffit pour s'asseoir à la table, sans inscription.",
-        ceQueJaiConstruit: "- **Six jeux à plusieurs** : Uno, Crapette, Phase 10, Skip-Bo, Skyjo et 6 qui prend\n- **Trois jeux en solo** : Solitaire, Spider et FreeCell\n- Une **roulette** qui choisit le prochain jeu quand personne n'arrive à se décider\n\nLe serveur applique les règles, et il n'y a pas de base de données : chaque partie tient dans un petit fichier.",
+        contexte: "Je voulais me remettre à Python avec un projet court et complet, en autonomie.",
+        ceQueJaiConstruit: "Une grille de 100 × 100 cellules, avec trois modes : évolution, pause, et édition à la souris pour dessiner ses propres formes.",
 
-        screenshots: ["/img/arcade/1.webp", "/img/arcade/2.webp", "/img/arcade/3.webp", "/img/arcade/4.webp", "/img/arcade/5.webp", "/img/arcade/6.webp"]
+        screenshots: ["/img/gameoflife/2.webp", "/img/gameoflife/3.webp", "/img/gameoflife/1.webp"]
     },
     {
         name: "Unknow",
@@ -180,6 +232,30 @@ export const projects = [
 
         capturesExport: ["/img/unknow/3.webp", "/img/unknow/2.webp"], // les deux captures de l'export PDF (par défaut : les deux premières)
         screenshots: ["/img/unknow/3.webp", "/img/unknow/1.webp", "/img/unknow/2.webp", "/img/unknow/4.webp", "/img/unknow/5.webp", "/img/unknow/6.webp", "/img/unknow/7.webp"]
+    },
+    {
+        name: "Alternative",
+        slug: "alternative",
+        description: "Un petit site local pour suivre mes candidatures en alternance.",
+        state: "Actif",
+        ia: "assiste",
+
+        languages: ["TypeScript"],
+        tools: ["Vue.js", "Vite"],
+        tags: ["Vue.js", "TypeScript"],
+
+        sourceUrl: null,
+        demoUrl: null,
+
+        projectType: "Projet personnel",
+        role: "Conception et développement",
+        team: "1",
+        periodLabel: "Décembre 2026",
+
+        contexte: "Un outil volontairement simple, qui tourne en local : mes données restent sur mon ordinateur.",
+        ceQueJaiConstruit: "Un **tableau de bord**, la liste des candidatures avec leur statut, un **calendrier** des relances et des réglages pour adapter les listes à ses besoins. Les données des captures sont fictives.",
+
+        screenshots: ["/img/alternative/1.webp", "/img/alternative/2.webp", "/img/alternative/3.webp"]
     },
     {
         name: "Candidev",
@@ -234,106 +310,30 @@ export const projects = [
         screenshots: ["/img/learnish/1.webp", "/img/learnish/2.webp", "/img/learnish/3.webp"]
     },
     {
-        name: "EpsinkArena",
-        slug: "epsinkarena",
-        description: "Un portail de gestion de tournois de jeux, réalisé pour le BTS.",
-        state: "En développement",
-        ia: "main",
-
-        languages: ["PHP", "Twig", "SQL"],
-        tools: ["Symfony", "MariaDB", "Docker"],
-        tags: ["PHP", "Symfony", "MariaDB"],
-
-        sourceUrl: "https://github.com/Progress-cmd/SLAM_EpsinkArena",
-        demoUrl: null,
-
-        projectType: "Projet scolaire",
-        role: "Conception et développement",
-        team: "1",
-        periodLabel: "Décembre 2026 → en cours",
-
-        maPart: "J'écris le code. L'IA a seulement servi, au départ, à vérifier la cohérence de la conception.",
-
-        contexte: "Le but : gérer des tournois du début à la fin, des inscriptions des équipes au tableau des matchs.",
-        ceQueJaiConstruit: "La **conception**, la **base de données** et la **connexion** sont faites. Restent les écrans de gestion des tournois, puis un client de bureau en Java.",
-        choixTechniques: "La **gestion de projet** est au cœur du développement. Le travail est découpé en **user stories**, suivies sur GitHub. Chacune a sa **branche**, ses commits qui la citent, puis une pull request avant de rejoindre la branche principale.",
-
-        screenshots: ["/img/epsinkarena/2.webp", "/img/epsinkarena/3.webp", "/img/epsinkarena/1.webp"]
-    },
-    {
-        name: "Alternative",
-        slug: "alternative",
-        description: "Un petit site local pour suivre mes candidatures en alternance.",
+        name: "Arcade",
+        slug: "arcade",
+        description: "Une salle de jeux de cartes en ligne, pour jouer en famille malgré la distance.",
         state: "Actif",
-        ia: "assiste",
+        ia: "pilote",
 
-        languages: ["TypeScript"],
-        tools: ["Vue.js", "Vite"],
-        tags: ["Vue.js", "TypeScript"],
+        languages: ["PHP", "JavaScript"],
+        tools: [],
+        tags: ["PHP", "JS"],
 
-        sourceUrl: null,
+        sourceUrl: "https://github.com/Progress-cmd/Arcade.git",
         demoUrl: null,
 
         projectType: "Projet personnel",
-        role: "Conception et développement",
+        role: "Idée, choix, tests",
         team: "1",
-        periodLabel: "Décembre 2026",
+        periodLabel: "Octobre 2026 → en cours",
 
-        contexte: "Un outil volontairement simple, qui tourne en local : mes données restent sur mon ordinateur.",
-        ceQueJaiConstruit: "Un **tableau de bord**, la liste des candidatures avec leur statut, un **calendrier** des relances et des réglages pour adapter les listes à ses besoins. Les données des captures sont fictives.",
+        maPart: "L'IA écrit l'essentiel du code. Je choisis les jeux et je décide de la direction.",
 
-        screenshots: ["/img/alternative/1.webp", "/img/alternative/2.webp", "/img/alternative/3.webp"]
-    },
-    {
-        name: "Conway's Game of Life",
-        slug: "gameoflife",
-        description: "Le jeu de la vie de Conway : deux règles simples, et des formes qui naissent, bougent et disparaissent.",
-        state: "Archivé",
-        ia: "main",
+        contexte: "Je l'ai créée pour jouer en famille quand on est séparés par la distance. Un lien suffit pour s'asseoir à la table, sans inscription.",
+        ceQueJaiConstruit: "- **Six jeux à plusieurs** : Uno, Crapette, Phase 10, Skip-Bo, Skyjo et 6 qui prend\n- **Trois jeux en solo** : Solitaire, Spider et FreeCell\n- Une **roulette** qui choisit le prochain jeu quand personne n'arrive à se décider\n\nLe serveur applique les règles, et il n'y a pas de base de données : chaque partie tient dans un petit fichier.",
 
-        languages: ["Python"],
-        tools: ["Tkinter"],
-        tags: ["Python"],
-
-        sourceUrl: null,
-        demoUrl: null,
-
-        projectType: "Projet personnel",
-        role: "Développement complet",
-        team: "1",
-        periodLabel: "31 juillet → 1er août 2026",
-        timeSpent: "Moins de 10 heures",
-
-        maPart: "J'ai codé avec la documentation et les forums. L'IA m'a débloqué deux fois : sur la boucle d'affichage et sur le mode édition.",
-
-        contexte: "Je voulais me remettre à Python avec un projet court et complet, en autonomie.",
-        ceQueJaiConstruit: "Une grille de 100 × 100 cellules, avec trois modes : évolution, pause, et édition à la souris pour dessiner ses propres formes.",
-
-        screenshots: ["/img/gameoflife/2.webp", "/img/gameoflife/3.webp", "/img/gameoflife/1.webp"]
-    },
-    {
-        name: "Pacman",
-        slug: "pacman",
-        description: "Le classique de l'arcade, recréé à deux en C++.",
-        state: "Archivé",
-        ia: "main",
-
-        languages: ["C++"],
-        tools: ["SFML"],
-        tags: ["C++", "SFML"],
-
-        sourceUrl: "https://github.com/Progress-cmd/Pacman.git",
-        demoUrl: null,
-
-        projectType: "Projet scolaire",
-        role: "Développement, tâches réparties à deux",
-        team: "2",
-        periodLabel: "Février 2026 → Mars 2026",
-
-        contexte: "Un projet de cours en binôme, où nous nous sommes réparti les tâches.",
-        ceQueJaiConstruit: "Le labyrinthe, les déplacements, le score, les vies et les bonus, avec quatre fantômes qui sortent l'un après l'autre.",
-
-        screenshots: ["/img/pacman/1.webp", "/img/pacman/2.webp"]
+        screenshots: ["/img/arcade/1.webp", "/img/arcade/2.webp", "/img/arcade/3.webp", "/img/arcade/4.webp", "/img/arcade/5.webp", "/img/arcade/6.webp"]
     },
 
     // ===== Simples lignes =====
