@@ -3,6 +3,66 @@
 export const projects = [
     // ===== Projets principaux =====
     {
+        name: "Orisio",
+        slug: "orisio",
+        description: "Un portail web qui montre en temps réel aux clients d'un logisticien l'état de leur stock.",
+        state: "Bêta",
+        ia: "assiste",
+
+        languages: ["PHP", "SQL", "YAML"],
+        tools: ["Symfony", "Docker", "Apache", "PostgreSQL", "n8n"],
+        tags: ["Symfony", "PostgreSQL", "Docker", "n8n"],
+
+        sourceUrl: null,
+        demoUrl: null,
+
+        projectType: "Projet professionnel (stage, puis freelance)",
+        role: "Conception, développement, déploiement, maintenance",
+        team: "1",
+        periodLabel: "Avril 2026 → en cours",
+
+        maPart: "L'IA m'a aidé pour la recherche, le débogage et le guidage. Le code n'est pas public, et les données des captures sont masquées.",
+        anecdote: "L'application s'est arrêtée un jour, et il a fallu deux semaines pour s'en apercevoir : les logs de n8n avaient rempli le disque. J'ai ensuite dû réindexer quinze jours de fichiers.",
+
+        contexte: "Un logisticien stocke la marchandise de ses clients. Leurs logiciels communiquent, mais **pas en temps réel** : le client ne voit son stock qu'en partie, et en retard. Orisio comble ce manque.\n\nJ'ai commencé le projet pendant un stage de huit semaines. Je le poursuis en freelance, avec mon entreprise individuelle.",
+        ceQueJaiConstruit: "- Suivi des **réceptions**, des **expéditions** et du **stock**, avec l'historique des mouvements\n- Plusieurs logisticiens et plusieurs clients, avec des **données strictement séparées**\n- Une **administration** : utilisateurs, organisations, logs, terminal SQL\n- L'**import automatique** des fichiers du logisticien, avec une remise à niveau du stock chaque nuit",
+        choixTechniques: "J'ai comparé les outils possibles par une analyse SWOT, puis modélisé la base en **UML** avant de coder. **Symfony** et **PostgreSQL** portent l'application. **n8n** traite les fichiers reçus par SFTP : un workflow principal en pilote huit autres, un par type de flux.\n\nLe tout tourne dans des conteneurs **Docker** sur un serveur Linux, derrière Apache en HTTPS. La connexion unique (SSO) a été écartée : trop complexe pour le temps disponible.",
+        ceQueJaiAppris: "À mener un projet **de la conception à la maintenance**, à distance et en autonomie, sur des besoins réels. À **comprendre le besoin du client et son métier**, la logistique, avant de chercher la solution. J'y ai aussi découvert ou approfondi Symfony, Docker, PostgreSQL, n8n et l'administration Linux.",
+        prochainesEvolutions: "Orisio est en phase de test et continue d'évoluer, avec une présentation à un client prévue prochainement. L'étape suivante : pouvoir **agir** sur les commandes, et plus seulement les consulter.",
+
+        screenshots: ["/img/orisio/1.png", "/img/orisio/2.png", "/img/orisio/3.png", "/img/orisio/4.png", "/img/orisio/5.png", "/img/orisio/6.png"]
+    },
+    {
+        name: "Unison",
+        slug: "unison",
+        description: "Mon application de musique auto-hébergée : près de 2 000 titres sur mon propre serveur, à écouter sur ordinateur, sur téléphone ou en voiture.",
+        state: "Actif",
+        ia: "pilote",
+        iaLabel: "v1 codée main, v2 pilotée",
+
+        languages: ["PHP", "JavaScript", "Twig", "SQL"],
+        tools: ["Symfony", "Docker", "MariaDB", "yt-dlp", "ffmpeg", "Traefik"],
+        tags: ["PHP", "Symfony", "Docker", "JS", "SQL"],
+
+        sourceUrl: "https://github.com/Progress-cmd/Unison.git",
+        demoUrl: null,
+
+        projectType: "Projet personnel",
+        role: "Conception, développement, hébergement, maintenance",
+        team: "1",
+        periodLabel: "Octobre 2025 → en cours",
+
+        maPart: "La v1 est entièrement de ma main. Pour la v2, j'ai posé les premières briques, puis délégué de plus en plus le code à Claude Code. Je garde les choix, la relecture, les tests et la mise en production.",
+        anecdote: "Pendant la reprise des 1 750 premiers titres, YouTube a bloqué les téléchargements au bout d'une heure. Unison reconnaît maintenant cette limite, fait une pause et reprend seul.",
+
+        contexte: "Je voulais écouter ma musique sans dépendre d'un abonnement, d'un catalogue ou d'une interface imposée. Avec Unison, **je possède mes titres** et je décide de tout : l'interface, les fonctions, les recommandations.\n\nNous sommes deux à l'utiliser, en famille. Le cercle est restreint, et c'est voulu.",
+        ceQueJaiConstruit: "- **Bibliothèque commune**, avec les playlists, les favoris et l'historique de chacun\n- **Import** depuis YouTube Music ou une playlist Spotify, en arrière-plan\n- **Lecteur** complet : file d'attente, paroles, fondu, reprise d'un appareil à l'autre\n- **Écoute hors ligne**, et en voiture avec Android Auto\n- **Radio** et playlists intelligentes, d'après le genre, l'énergie et le rythme des morceaux\n- **Mes écoutes** : statistiques et récapitulatif de l'année\n- **Administration** : erreurs, doublons, comptes, maintenance",
+        choixTechniques: "La v1, en PHP sans framework, a tourné un an avant de devenir difficile à faire évoluer. Je suis reparti de zéro avec **Symfony**. **Hotwire** permet de changer de page sans couper la musique, sans framework JavaScript.\n\nLes téléchargements passent par un **worker** séparé, pour ne jamais bloquer le site. L'application, le worker et la base tournent dans trois conteneurs **Docker** sur un Raspberry Pi. Seule l'application est exposée, derrière **Traefik**.",
+        ceQueJaiAppris: "À utiliser un framework pour de bon, à migrer des données sans en perdre, et surtout à faire vivre un projet en **production** : publier, observer, corriger, parfois dans la même journée. Unison en est à la version 2.57.",
+
+        screenshots: ["/img/unison/1.webp", "/img/unison/2.webp", "/img/unison/3.webp", "/img/unison/4.webp", "/img/unison/5.webp", "/img/unison/6.webp"]
+    },
+    {
         name: "NewGate",
         slug: "newgate",
         description: "Une suite collaborative libre et auto-hébergée : fichiers, documents, agenda, contacts et mail, pour garder la main sur mes données.",
@@ -29,67 +89,7 @@ export const projects = [
         ceQueJaiAppris: "À **gérer une équipe**, même faite d'agents. Elle se disperse parfois, et la direction qu'elle propose n'est pas toujours la bonne. Un projet bien cadré dès le départ peut aller loin, et vite.",
         prochainesEvolutions: "Fiabiliser le mail, compléter l'agenda, puis passer du serveur de la maison à un vrai VPS.",
 
-        screenshots: ["/img/newgate/1.webp", "/img/newgate/2.webp", "/img/newgate/3.webp"]
-    },
-    {
-        name: "Unison",
-        slug: "unison",
-        description: "Mon application de musique auto-hébergée : près de 2 000 titres sur mon propre serveur, à écouter sur ordinateur, sur téléphone ou en voiture.",
-        state: "Actif",
-        ia: "pilote",
-        iaLabel: "v1 codée main, v2 pilotée",
-
-        languages: ["PHP", "JavaScript", "Twig", "SQL"],
-        tools: ["Symfony", "Docker", "MariaDB", "yt-dlp", "ffmpeg", "Traefik"],
-        tags: ["PHP", "Symfony", "Docker", "JS", "SQL"],
-
-        sourceUrl: "https://github.com/Progress-cmd/Unison.git",
-        demoUrl: "https://unison.pi5.ovh",
-
-        projectType: "Projet personnel",
-        role: "Conception, développement, hébergement",
-        team: "1",
-        periodLabel: "Octobre 2025 → en cours",
-
-        maPart: "La v1 est entièrement de ma main. Pour la v2, j'ai posé les premières briques, puis délégué de plus en plus le code à Claude Code. Je garde les choix, la relecture, les tests et la mise en production.",
-        anecdote: "Pendant la reprise des 1 750 premiers titres, YouTube a bloqué les téléchargements au bout d'une heure. Unison reconnaît maintenant cette limite, fait une pause et reprend seul.",
-
-        contexte: "Je voulais écouter ma musique sans dépendre d'un abonnement, d'un catalogue ou d'une interface imposée. Avec Unison, **je possède mes titres** et je décide de tout : l'interface, les fonctions, les recommandations.\n\nNous sommes deux à l'utiliser, en famille. Le cercle est restreint, et c'est voulu.",
-        ceQueJaiConstruit: "- **Bibliothèque commune**, avec les playlists, les favoris et l'historique de chacun\n- **Import** depuis YouTube Music ou une playlist Spotify, en arrière-plan\n- **Lecteur** complet : file d'attente, paroles, fondu, reprise d'un appareil à l'autre\n- **Écoute hors ligne**, et en voiture avec Android Auto\n- **Radio** et playlists intelligentes, d'après le genre, l'énergie et le rythme des morceaux\n- **Mes écoutes** : statistiques et récapitulatif de l'année\n- **Administration** : erreurs, doublons, comptes, maintenance",
-        choixTechniques: "La v1, en PHP sans framework, a tourné un an avant de devenir difficile à faire évoluer. Je suis reparti de zéro avec **Symfony**. **Hotwire** permet de changer de page sans couper la musique, sans framework JavaScript.\n\nLes téléchargements passent par un **worker** séparé, pour ne jamais bloquer le site. L'application, le worker et la base tournent dans trois conteneurs **Docker** sur un Raspberry Pi. Seule l'application est exposée, derrière **Traefik**.",
-        ceQueJaiAppris: "À utiliser un framework pour de bon, à migrer des données sans en perdre, et surtout à faire vivre un projet en **production** : publier, observer, corriger, parfois dans la même journée. Unison en est à la version 2.57.",
-
-        screenshots: ["/img/unison/1.png", "/img/unison/2.png", "/img/unison/3.png", "/img/unison/4.png", "/img/unison/5.png", "/img/unison/6.png"]
-    },
-    {
-        name: "Orisio",
-        slug: "orisio",
-        description: "Un portail web qui montre en temps réel aux clients d'un logisticien l'état de leur stock.",
-        state: "Bêta",
-        ia: "assiste",
-
-        languages: ["PHP", "SQL", "YAML"],
-        tools: ["Symfony", "Docker", "Apache", "PostgreSQL", "n8n"],
-        tags: ["Symfony", "PostgreSQL", "Docker", "n8n"],
-
-        sourceUrl: null,
-        demoUrl: null,
-
-        projectType: "Projet professionnel (stage, puis freelance)",
-        role: "Conception, développement, déploiement, maintenance",
-        team: "1",
-        periodLabel: "Avril 2026 → en cours",
-
-        maPart: "L'IA m'a aidé pour la recherche, le débogage et le guidage. Le code n'est pas public, et les données des captures sont masquées.",
-        anecdote: "L'application s'est arrêtée un jour, et il a fallu deux semaines pour s'en apercevoir : les logs de n8n avaient rempli le disque. J'ai ensuite dû réindexer quinze jours de fichiers.",
-
-        contexte: "Un logisticien stocke la marchandise de ses clients. Leurs logiciels communiquent, mais **pas en temps réel** : le client ne voit son stock qu'en partie, et en retard. Orisio comble ce manque.\n\nJ'ai commencé le projet pendant un stage de huit semaines. Je le poursuis en freelance, avec mon entreprise individuelle.",
-        ceQueJaiConstruit: "- Suivi des **réceptions**, des **expéditions** et du **stock**, avec l'historique des mouvements\n- Plusieurs logisticiens et plusieurs clients, avec des **données strictement séparées**\n- Une **administration** : utilisateurs, organisations, logs, terminal SQL\n- L'**import automatique** des fichiers du logisticien, avec une remise à niveau du stock chaque nuit",
-        choixTechniques: "J'ai comparé les outils possibles par une analyse SWOT, puis modélisé la base en **UML** avant de coder. **Symfony** et **PostgreSQL** portent l'application. **n8n** traite les fichiers reçus par SFTP : un workflow principal en pilote huit autres, un par type de flux.\n\nLe tout tourne dans des conteneurs **Docker** sur un serveur Linux, derrière Apache en HTTPS. La connexion unique (SSO) a été écartée : trop complexe pour le temps disponible.",
-        ceQueJaiAppris: "À mener un projet **de la conception à la maintenance**, à distance et en autonomie, sur des besoins réels. J'y ai découvert ou approfondi Symfony, Docker, PostgreSQL, n8n et l'administration Linux.",
-        prochainesEvolutions: "Orisio est en phase de test et continue d'évoluer, avec une présentation à un client prévue prochainement. L'étape suivante : pouvoir **agir** sur les commandes, et plus seulement les consulter.",
-
-        screenshots: ["/img/orisio/1.png", "/img/orisio/2.png", "/img/orisio/3.png", "/img/orisio/4.png", "/img/orisio/5.png", "/img/orisio/6.png"]
+        screenshots: ["/img/newgate/1.webp", "/img/newgate/2.webp", "/img/newgate/3.webp", "/img/newgate/4.webp", "/img/newgate/5.webp"]
     },
 
     // ===== Pages courtes =====
@@ -119,7 +119,7 @@ export const projects = [
 
         contexte: "L'été après le lycée, je voulais un gros projet pour **progresser vite**. Je connaissais un peu Python et le web. J'ai choisi le C++, un langage que je n'avais jamais touché, et l'un des rares jeux qui m'aient vraiment plu.",
         ceQueJaiConstruit: "- Un **moteur 3D** : fenêtre, caméra, textures, shaders\n- Un **monde infini**, généré au fil des déplacements\n- Un **relief** créé par un bruit de Perlin que j'ai codé moi-même\n- Une **optimisation** poussée : faces cachées ignorées, zones lointaines libérées, calcul du terrain dans un thread séparé. Le jeu dépasse 900 images par seconde sur terrain plat",
-        ceQueJaiAppris: "La **programmation orientée objet**, que je n'avais jamais vraiment comprise, le multithreading, le fonctionnement d'une image 3D et Git. Et la patience : pendant des mois, les résultats ont été rares.",
+        ceQueJaiAppris: "Surtout à **apprendre par moi-même** : les cours d'OpenClassrooms pour le C++ et la programmation objet, des tutoriels YouTube pour OpenGL.\n\n- Le **C++** et la **programmation orientée objet**, que je ne connaissais pas du tout\n- Le fonctionnement d'un **moteur 3D** et tout ce qu'il implique, jusqu'au multithreading\n- La **compilation**, le **débogage** et Git\n- La **persévérance** : les échecs ont été nombreux, et les résultats rares pendant des mois",
 
         codeSnippetIntro: "Le bruit de Perlin classique donne un relief lisse et répétitif. Pour obtenir un terrain crédible, plusieurs couches de bruit (des *octaves*) sont superposées : une couche grossière pour les grandes formes du relief, puis des couches de plus en plus fines pour les détails.",
         codeSnippetLang: "cpp",
@@ -157,7 +157,7 @@ export const projects = [
         name: "Unknow",
         slug: "unknow",
         description: "Le fond d'écran animé et interactif de mon PC, avec tâches, agenda, musique et mini-jeux.",
-        state: "Actif",
+        state: "Terminé",
         ia: "pilote",
 
         languages: ["JavaScript", "GLSL", "Python"],
@@ -170,14 +170,14 @@ export const projects = [
         projectType: "Projet personnel",
         role: "Idée, choix, tests",
         team: "1",
-        periodLabel: "Décembre 2026 → en cours",
+        periodLabel: "Décembre 2026",
 
         maPart: "L'IA écrit l'essentiel du code. Je décide de ce qui entre dans le fond d'écran.",
 
         contexte: "C'est le fond d'écran de mon PC : un décor vivant, avec par-dessus ce dont j'ai besoin dans la journée.",
         ceQueJaiConstruit: "- **Quatre décors animés** : ciel étoilé, mer de nuages, aurores boréales et mer au couchant\n- Les **tâches**, les habitudes, les notes, la météo et les prochains rendez-vous\n- Le **morceau en cours**, avec ses commandes\n- L'état du PC et de mes serveurs, en graphiques\n- Un tableau blanc et six mini-jeux\n\nLes animations ralentissent au repos et s'arrêtent quand une fenêtre les cache, pour ménager le PC.",
 
-        screenshots: ["/img/unknow/1.webp", "/img/unknow/2.webp", "/img/unknow/3.webp", "/img/unknow/4.webp"]
+        screenshots: ["/img/unknow/1.webp", "/img/unknow/2.webp", "/img/unknow/3.webp", "/img/unknow/4.webp", "/img/unknow/5.webp", "/img/unknow/6.webp", "/img/unknow/7.webp"]
     },
     {
         name: "Candidev",
@@ -203,7 +203,7 @@ export const projects = [
         contexte: "Candidev regroupe au même endroit les entreprises, les lettres et les relances de ma recherche d'alternance.",
         ceQueJaiConstruit: "- Un **tableau de bord** avec les relances à faire\n- Des **lettres** remplies depuis la fiche de l'entreprise, exportées en PDF ou envoyées par mail\n- Une **recherche d'entreprises** dans l'annuaire officiel, par secteur et par distance",
 
-        screenshots: ["/img/candidev/1.webp", "/img/candidev/2.webp", "/img/candidev/3.webp"]
+        screenshots: ["/img/candidev/1.webp", "/img/candidev/2.webp", "/img/candidev/3.webp", "/img/candidev/4.webp", "/img/candidev/5.webp"]
     },
     {
         name: "Learnish",
