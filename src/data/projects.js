@@ -182,7 +182,7 @@ export const projects = [
     {
         name: "Candidev",
         slug: "candidev",
-        description: "Une application de bureau pour suivre mes candidatures, dans un style cyberpunk.",
+        description: "Une application de bureau pour suivre mes candidatures et envoyer mes mails, dans un style cyberpunk.",
         state: "Actif",
         ia: "vibe",
 
@@ -200,21 +200,21 @@ export const projects = [
 
         maPart: "L'IA a écrit tout le code. J'ai donné l'idée, le style et les retours.",
 
-        contexte: "Candidev regroupe au même endroit les entreprises, les lettres et les relances de ma recherche d'alternance.",
-        ceQueJaiConstruit: "- Un **tableau de bord** avec les relances à faire\n- Des **lettres** remplies depuis la fiche de l'entreprise, exportées en PDF ou envoyées par mail\n- Une **recherche d'entreprises** dans l'annuaire officiel, par secteur et par distance",
+        contexte: "Candidev centralise ma recherche d'alternance : tout ce que je sais d'une entreprise est au même endroit, de la première recherche à la réponse.",
+        ceQueJaiConstruit: "- Une **fiche par entreprise** : coordonnées, contact, offre, documents, notes, dates et historique\n- L'**envoi des mails** depuis l'application, avec des modèles, le CV et la lettre en pièces jointes\n- Des **lettres** remplies depuis la fiche de l'entreprise, exportées en PDF\n- Un **tableau de bord** avec les relances à faire\n- Une **recherche d'entreprises** dans l'annuaire officiel, par secteur et par distance",
 
         screenshots: ["/img/candidev/1.webp", "/img/candidev/2.webp", "/img/candidev/3.webp", "/img/candidev/4.webp", "/img/candidev/5.webp"]
     },
     {
         name: "Learnish",
         slug: "learnish",
-        description: "Un entraîneur d'anglais quotidien, pour préparer l'épreuve du BTS SIO.",
+        description: "Un entraîneur d'anglais quotidien, connecté à un LLM, pour préparer l'épreuve du BTS SIO.",
         state: "Actif",
         ia: "vibe",
 
         languages: ["Python", "JavaScript"],
         tools: ["GTK", "Whisper", "Claude"],
-        tags: ["Python", "JS", "IA"],
+        tags: ["Python", "JS", "LLM"],
 
         sourceUrl: null,
         demoUrl: null,
@@ -224,10 +224,10 @@ export const projects = [
         team: "1",
         periodLabel: "Novembre 2026",
 
-        maPart: "L'IA a écrit tout le code, et elle sert aussi de correcteur dans l'application.",
+        maPart: "L'IA a écrit tout le code. J'ai donné l'idée et les retours.",
 
-        contexte: "Learnish propose une session par jour, construite autour de l'épreuve d'anglais du BTS plutôt que d'un programme généraliste.",
-        ceQueJaiConstruit: "- Du **vocabulaire** en répétition espacée et 33 leçons de grammaire\n- De l'**écoute** et de la **lecture** sur de vrais podcasts et articles\n- De l'**écrit** et de l'**oral**, corrigés par l'IA\n- Des **examens blancs** au format du BTS",
+        contexte: "Learnish propose une session par jour, construite autour de l'épreuve d'anglais du BTS plutôt que d'un programme généraliste. Un **LLM**, Claude, travaille derrière l'application : il corrige, explique et adapte les exercices à mon niveau.",
+        ceQueJaiConstruit: "- Du **vocabulaire** en répétition espacée et 33 leçons de grammaire\n- De l'**écoute** et de la **lecture** sur de vrais podcasts et articles\n- De l'**écrit** et de l'**oral**, notés et corrigés par le LLM, avec l'explication de chaque faute\n- Un **tuteur** avec qui discuter en anglais, qui fait le bilan des fautes à la fin\n- Des **examens blancs** au format du BTS",
 
         screenshots: ["/img/learnish/1.webp", "/img/learnish/2.webp", "/img/learnish/3.webp"]
     },
@@ -253,7 +253,8 @@ export const projects = [
         maPart: "J'écris le code. L'IA a seulement servi, au départ, à vérifier la cohérence de la conception.",
 
         contexte: "Le but : gérer des tournois du début à la fin, des inscriptions des équipes au tableau des matchs.",
-        ceQueJaiConstruit: "La **conception**, la **base de données** et la **connexion** sont faites. Restent les écrans de gestion des tournois, puis un client de bureau en Java.\n\nChaque tâche est suivie sur GitHub, avec sa branche et ses commits.",
+        ceQueJaiConstruit: "La **conception**, la **base de données** et la **connexion** sont faites. Restent les écrans de gestion des tournois, puis un client de bureau en Java.",
+        choixTechniques: "La **gestion de projet** est au cœur du développement. Le travail est découpé en **user stories**, suivies sur GitHub. Chacune a sa **branche**, ses commits qui la citent, puis une pull request avant de rejoindre la branche principale.",
 
         screenshots: ["/img/epsinkarena/2.webp", "/img/epsinkarena/3.webp", "/img/epsinkarena/1.webp"]
     },
