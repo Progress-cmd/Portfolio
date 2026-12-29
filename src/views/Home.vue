@@ -34,7 +34,7 @@ const featuredProjects = projects.slice(0, 3)
 // Calculés depuis la liste, pour rester justes à chaque ajout.
 const count = (test) => projects.filter(test).length
 const stats = [
-  { number: count(p => p.state !== 'Archivé'), label: 'projets actifs ou en cours' },
+  { number: count(p => !['Archivé', 'Terminé'].includes(p.state)), label: 'projets actifs ou en cours' },
   { number: count(p => p.ia === 'main'), label: 'projets codés main' },
   { number: count(p => p.projectType !== 'Projet personnel'), label: 'projets scolaires ou professionnels' }
 ]
