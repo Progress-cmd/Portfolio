@@ -6,7 +6,10 @@
         <div id="sub">PORTFOLIO DE PROJETS</div>
         <div id="title">{{ projects.length }} projets, du papier à la mise en production</div>
         <div id="description">Étudiant en BTS SIO SLAM à Nantes, je recherche une alternance en développement logiciel. Voici mes projets personnels, scolaires et professionnels, avec pour chacun ma part de travail et celle de l'IA.</div>
-        <a class="contact" href="https://github.com/Progress-cmd">Mon GitHub</a>
+        <div class="contacts">
+          <RouterLink class="contact" to="/a-propos">À propos et contact</RouterLink>
+          <a class="contact" href="https://github.com/Progress-cmd">Mon GitHub</a>
+        </div>
       </div>
 
 
@@ -79,8 +82,13 @@ const stats = [
   font-size: 0.95rem;
 }
 
+.contacts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+}
+
 .contact {
-  align-self: flex-start;
   color: var(--font-sub);
   font-size: 0.9rem;
   text-decoration: none;

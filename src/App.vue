@@ -7,25 +7,28 @@
       </nav>
       <span>| développement applicatif</span>
     </div>
-    <div id="switch-mode">
-      <button :id="isDark ? '' : 'selected'" @click="isDark = false" aria-label="Mode clair">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
-          <circle cx="12" cy="12" r="4" />
-          <line x1="12" y1="2" x2="12" y2="4.5" />
-          <line x1="12" y1="19.5" x2="12" y2="22" />
-          <line x1="2" y1="12" x2="4.5" y2="12" />
-          <line x1="19.5" y1="12" x2="22" y2="12" />
-          <line x1="4.9" y1="4.9" x2="6.6" y2="6.6" />
-          <line x1="17.4" y1="17.4" x2="19.1" y2="19.1" />
-          <line x1="4.9" y1="19.1" x2="6.6" y2="17.4" />
-          <line x1="17.4" y1="6.6" x2="19.1" y2="4.9" />
-        </svg>
-      </button>
-      <button :id="isDark ? 'selected' : ''" @click="isDark = true" aria-label="Mode sombre">
-        <svg viewBox="0 0 24 24" fill="currentColor">
-          <path d="M20.5 14.5c-1.1.4-2.3.6-3.5.6-6.1 0-11-4.9-11-11 0-1.2.2-2.4.6-3.5C3.1 2.5 1 6 1 10c0 6.1 4.9 11 11 11 4 0 7.5-2.1 9.5-5.5z" />
-        </svg>
-      </button>
+    <div class="header-right">
+      <RouterLink to="/a-propos" class="about-link">À propos</RouterLink>
+      <div id="switch-mode">
+        <button :id="isDark ? '' : 'selected'" @click="isDark = false" aria-label="Mode clair">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+            <circle cx="12" cy="12" r="4" />
+            <line x1="12" y1="2" x2="12" y2="4.5" />
+            <line x1="12" y1="19.5" x2="12" y2="22" />
+            <line x1="2" y1="12" x2="4.5" y2="12" />
+            <line x1="19.5" y1="12" x2="22" y2="12" />
+            <line x1="4.9" y1="4.9" x2="6.6" y2="6.6" />
+            <line x1="17.4" y1="17.4" x2="19.1" y2="19.1" />
+            <line x1="4.9" y1="19.1" x2="6.6" y2="17.4" />
+            <line x1="17.4" y1="6.6" x2="19.1" y2="4.9" />
+          </svg>
+        </button>
+        <button :id="isDark ? 'selected' : ''" @click="isDark = true" aria-label="Mode sombre">
+          <svg viewBox="0 0 24 24" fill="currentColor">
+            <path d="M20.5 14.5c-1.1.4-2.3.6-3.5.6-6.1 0-11-4.9-11-11 0-1.2.2-2.4.6-3.5C3.1 2.5 1 6 1 10c0 6.1 4.9 11 11 11 4 0 7.5-2.1 9.5-5.5z" />
+          </svg>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -102,6 +105,23 @@ html {
 img {
   max-width: 100%;
 }
+
+/* À l'impression : toujours les couleurs claires, quel que soit le mode choisi */
+@media print {
+  :root, html.light {
+    --background: #ffffff;
+    --border: #dbe2ee;
+
+    --font-main: #0a0f1c;
+    --font-main2: #5c6f92;
+    --font-sub: #0b7293;
+    --font-sub2: #2f3d55;
+  }
+
+  * {
+    transition: none;
+  }
+}
 </style>
 
 <style scoped>
@@ -130,6 +150,30 @@ header div {
 
 .header-left > span {
   white-space: nowrap;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  flex-shrink: 0;
+}
+
+.about-link {
+  color: var(--font-main2);
+  text-decoration: none;
+  white-space: nowrap;
+}
+
+.about-link:hover,
+.about-link.router-link-active {
+  color: var(--font-sub);
+}
+
+@media print {
+  header {
+    display: none;
+  }
 }
 
 .brand {

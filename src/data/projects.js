@@ -125,6 +125,7 @@ export const projects = [
         codeSnippetLang: "cpp",
         codeSnippet: "float Noise::getFractalNoise(float x, float y, int octaves, float persistence, float lacunarity) {\n    float total = 0;\n    float layerFreq = 1.0f;\n    float layerAmp = 1.0f;\n    float maxValue = 0;  // Utilisé pour normaliser le résultat final\n\n    for (int i = 0; i < octaves; i++) {\n        // On additionne les couches\n        total += getValue(x * layerFreq, y * layerFreq) * layerAmp;\n\n        maxValue += layerAmp;\n        layerAmp *= persistence; // L'amplitude diminue à chaque octave\n        layerFreq *= lacunarity;  // La fréquence augmente (plus de détails)\n    }\n\n    return total / maxValue; // On ramène le résultat entre -1 et 1\n}",
 
+        capturesExport: ["/img/minecraft/5.png", "/img/minecraft/6.png"], // les deux captures de l'export PDF (par défaut : les deux premières)
         screenshots: ["/img/minecraft/1.png", "/img/minecraft/2.png", "/img/minecraft/3.png", "/img/minecraft/4.png", "/img/minecraft/5.png", "/img/minecraft/6.png"]
     },
     {
@@ -177,6 +178,7 @@ export const projects = [
         contexte: "C'est le fond d'écran de mon PC : un décor vivant, avec par-dessus ce dont j'ai besoin dans la journée.",
         ceQueJaiConstruit: "- **Quatre décors animés** : ciel étoilé, mer de nuages, aurores boréales et mer au couchant\n- Les **tâches**, les habitudes, les notes, la météo et les prochains rendez-vous\n- Le **morceau en cours**, avec ses commandes\n- L'état du PC et de mes serveurs, en graphiques\n- Un tableau blanc et six mini-jeux\n\nLes animations ralentissent au repos et s'arrêtent quand une fenêtre les cache, pour ménager le PC.",
 
+        capturesExport: ["/img/unknow/2.webp", "/img/unknow/5.webp"], // les deux captures de l'export PDF (par défaut : les deux premières)
         screenshots: ["/img/unknow/1.webp", "/img/unknow/2.webp", "/img/unknow/3.webp", "/img/unknow/4.webp", "/img/unknow/5.webp", "/img/unknow/6.webp", "/img/unknow/7.webp"]
     },
     {

@@ -75,6 +75,7 @@
 import { useRoute } from 'vue-router';
 import { projects } from '@/data/projects';
 import { etiquetteIa } from '@/data/ia';
+import { sectionsProjet } from '@/data/sections';
 import { marked } from 'marked'
 import ScreeshotCarousel from '@/components/ScreenshotCarousel.vue'
 
@@ -82,14 +83,7 @@ const route = useRoute()
 const project = projects.find(project => project.slug === route.params.slug)
 const ia = project && etiquetteIa(project)
 
-// Seules les sections remplies s'affichent : une page courte n'en a que deux.
-const sections = project ? [
-    { title: 'Contexte', text: project.contexte },
-    { title: 'Ce que ça fait', text: project.ceQueJaiConstruit },
-    { title: 'Choix techniques', text: project.choixTechniques },
-    { title: "Ce que j'ai appris", text: project.ceQueJaiAppris },
-    { title: 'La suite', text: project.prochainesEvolutions }
-].filter(section => section.text) : []
+const sections = project ? sectionsProjet(project) : []
 
 function renderMd(text) { return marked(text) } 
 </script>
