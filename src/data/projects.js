@@ -396,17 +396,5 @@ export const projects = [
         demoUrl: null,
         projectType: "Projet personnel",
         periodLabel: "Juillet 2026"
-    },
-    {
-        name: "Trader Tracker",
-        slug: "trader-tracker",
-        description: "Un mod Minecraft qui prévoit l'arrivée du marchand ambulant.",
-        state: "Actif",
-        ia: "vibe",
-        tags: ["Java", "Fabric"],
-        sourceUrl: null,
-        demoUrl: null,
-        projectType: "Projet personnel",
-        periodLabel: "Décembre 2026"
     }
 ]
