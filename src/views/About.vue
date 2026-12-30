@@ -5,7 +5,7 @@
       <h1>{{ profil.nom }}</h1>
       <p class="lead">{{ profil.titre }}</p>
       <div class="actions">
-        <a v-if="profil.cv" :href="profil.cv" class="button" download>Télécharger mon CV</a>
+        <a v-if="cv" :href="cv" class="button" :download="`CV - ${profil.nom}.pdf`">Télécharger mon CV</a>
         <RouterLink to="/export" class="button">Exporter le portfolio en PDF</RouterLink>
       </div>
     </div>
@@ -49,7 +49,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { marked } from 'marked'
-import { profil, infosProfil, contactsProfil, parcoursProfil } from '@/data/profil'
+import { profil, cv, infosProfil, contactsProfil, parcoursProfil } from '@/data/profil'
 </script>
 
 <style scoped>

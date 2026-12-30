@@ -13,11 +13,11 @@ export const profil = {
     ville: "Nantes",
     mobilite: "",           // ex. "Permis B, 30 km autour de Nantes"
 
-    email: "",
+    email: "fhaspot@contact.pi5.ovh",
     telephone: "",
     liens: [
+        { label: "LinkedIn", url: "https://www.linkedin.com/in/francishaspot" },
         { label: "GitHub", url: "https://github.com/Progress-cmd" }
-        // { label: "LinkedIn", url: "https://www.linkedin.com/in/..." }
     ],
 
     // Du plus récent au plus ancien.
@@ -28,11 +28,12 @@ export const profil = {
         // { titre: "Stage en développement web", lieu: "", periode: "", description: "" }
     ],
     langues: [],            // ex. ["Français", "Anglais (B2)"]
-    interets: [],
-
-    // Déposer le fichier dans public/, puis écrire son chemin ici. Ex. "/cv.pdf"
-    cv: ""
+    interets: []
 }
+
+// Le PDF déposé dans src/cv/, s'il y en a un.
+const fichiersCv = import.meta.glob("../cv/*.pdf", { query: "?url", import: "default", eager: true })
+export const cv = Object.values(fichiersCv)[0] || null
 
 // Les informations courtes, prêtes à afficher, sans les champs vides.
 export const infosProfil = [
