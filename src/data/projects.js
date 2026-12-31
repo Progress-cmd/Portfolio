@@ -5,7 +5,7 @@ export const projects = [
     {
         name: "Orisio",
         slug: "orisio",
-        description: "Un portail web qui montre en temps réel aux clients d'un logisticien l'état de leur stock.",
+        description: "Une application métier web qui montre en temps réel aux clients d'un logisticien l'état de leur stock.",
         state: "Bêta",
         ia: "assiste",
 

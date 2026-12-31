@@ -21,6 +21,13 @@
           <template v-if="ligne.description"><br>{{ ligne.description }}</template>
         </p>
       </template>
+      <h3>Compétences</h3>
+      <p v-for="domaine in competences" :key="domaine.titre" class="step">
+        <b>{{ domaine.titre }}</b>
+        <template v-for="(label, niveau) in niveauxCompetences" :key="niveau">
+          <template v-if="domaine[niveau].length"><br>{{ label }} : {{ domaine[niveau].map(item => item.nom).join(', ') }}</template>
+        </template>
+      </p>
       <h3>La part de l'IA</h3>
       <p v-for="niveau in niveauxIa" :key="niveau.label" class="step"><b>{{ niveau.label }}</b> : {{ niveau.description }}</p>
     </header>
@@ -59,6 +66,7 @@ import { ref, onMounted, onUnmounted } from 'vue'
 import { marked } from 'marked'
 import { projects } from '@/data/projects'
 import { niveauxIa, etiquetteIa } from '@/data/ia'
+import { competences, niveauxCompetences } from '@/data/competences'
 import { sectionsProjet } from '@/data/sections'
 import { profil, infosProfil, contactsProfil, parcoursProfil } from '@/data/profil'
 

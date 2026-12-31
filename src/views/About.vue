@@ -25,6 +25,11 @@
       </dl>
     </section>
 
+    <section>
+      <h2>Compétences</h2>
+      <Competences />
+    </section>
+
     <section v-for="bloc in parcoursProfil" :key="bloc.titre">
       <h2>{{ bloc.titre }}</h2>
       <div v-for="ligne in bloc.lignes" :key="ligne.titre + ligne.periode" class="step">
@@ -49,6 +54,7 @@
 <script setup>
 import { RouterLink } from 'vue-router'
 import { marked } from 'marked'
+import Competences from '@/components/Competences.vue'
 import { profil, cv, infosProfil, contactsProfil, parcoursProfil } from '@/data/profil'
 </script>
 
@@ -125,7 +131,7 @@ section {
 
 .facts {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
   gap: 1.25rem 2rem;
   margin: 0;
 }
