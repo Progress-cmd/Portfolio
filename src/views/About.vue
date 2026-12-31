@@ -26,8 +26,16 @@
     </section>
 
     <section>
-      <h2>Compétences</h2>
-      <Competences />
+      <div class="section-head">
+        <h2>Compétences</h2>
+        <!-- l'arbre serait illisible sur un petit écran : la liste y est seule -->
+        <div class="vues">
+          <button :aria-pressed="vue === 'arbre'" @click="vue = 'arbre'">Arbre</button>
+          <button :aria-pressed="vue === 'liste'" @click="vue = 'liste'">Liste</button>
+        </div>
+      </div>
+      <div v-if="vue === 'arbre'" class="vue-arbre"><ArbreCompetences /></div>
+      <Competences :class="{ 'petit-ecran': vue === 'arbre' }" />
     </section>
 
     <section v-for="bloc in parcoursProfil" :key="bloc.titre">
@@ -52,10 +60,14 @@
 </template>
 
 <script setup>
+import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { marked } from 'marked'
 import Competences from '@/components/Competences.vue'
+import ArbreCompetences from '@/components/ArbreCompetences.vue'
 import { profil, cv, infosProfil, contactsProfil, parcoursProfil } from '@/data/profil'
+
+const vue = ref('arbre')
 </script>
 
 <style scoped>
@@ -127,6 +139,44 @@ section {
   gap: 1.25rem;
   padding-top: 2rem;
   border-top: 1px solid var(--border);
+}
+
+.section-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.vues {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 3px;
+}
+
+.vues button {
+  font: inherit;
+  font-size: 0.8rem;
+  color: var(--font-main2);
+  background: none;
+  border: none;
+  border-radius: 5px;
+  padding: 5px 12px;
+  cursor: pointer;
+}
+
+.vues button[aria-pressed="true"] {
+  background: var(--border);
+  color: var(--font-sub);
+}
+
+@media (min-width: 1101px) {
+  .petit-ecran { display: none; }
+}
+
+@media (max-width: 1100px) {
+  .vues,
+  .vue-arbre { display: none; }
 }
 
 .facts {
