@@ -205,8 +205,8 @@ export const projects = [
         screenshots: ["/img/gameoflife/2.webp", "/img/gameoflife/3.webp", "/img/gameoflife/1.webp"]
     },
     {
-        name: "Unknow",
-        slug: "unknow",
+        name: "Unknown",
+        slug: "unknown",
         description: "Le fond d'écran animé et interactif de mon PC, avec tâches, agenda, musique et mini-jeux.",
         state: "Terminé",
         ia: "pilote",
@@ -228,8 +228,8 @@ export const projects = [
         contexte: "C'est le fond d'écran de mon PC : un décor vivant, avec par-dessus ce dont j'ai besoin dans la journée.",
         ceQueJaiConstruit: "- **Quatre décors animés** : ciel étoilé, mer de nuages, aurores boréales et mer au couchant\n- Les **tâches**, les habitudes, les notes, la météo et les prochains rendez-vous\n- Le **morceau en cours**, avec ses commandes\n- L'état du PC et de mes serveurs, en graphiques\n- Un tableau blanc et six mini-jeux\n\nLes animations ralentissent au repos et s'arrêtent quand une fenêtre les cache, pour ménager le PC.",
 
-        capturesExport: ["/img/unknow/3.webp", "/img/unknow/2.webp"], // les deux captures de l'export PDF (par défaut : les deux premières)
-        screenshots: ["/img/unknow/3.webp", "/img/unknow/1.webp", "/img/unknow/2.webp", "/img/unknow/4.webp", "/img/unknow/5.webp", "/img/unknow/6.webp", "/img/unknow/7.webp"]
+        capturesExport: ["/img/unknown/3.webp", "/img/unknown/2.webp"], // les deux captures de l'export PDF (par défaut : les deux premières)
+        screenshots: ["/img/unknown/3.webp", "/img/unknown/1.webp", "/img/unknown/2.webp", "/img/unknown/4.webp", "/img/unknown/5.webp", "/img/unknown/6.webp", "/img/unknown/7.webp"]
     },
     {
         name: "Alternative",
