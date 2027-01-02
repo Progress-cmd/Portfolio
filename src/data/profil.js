@@ -8,7 +8,7 @@ export const profil = {
     presentation: "",
 
     recherche: "Alternance en développement back-end",
-    disponibilite: "",      // ex. "À partir de septembre 2027"
+    disponibilite: "Rentrée 2027",
     rythme: "",             // ex. "1 semaine en cours, 1 semaine en entreprise"
     ville: "Nantes",
     mobilite: "",           // ex. "Permis B, 30 km autour de Nantes"
@@ -22,7 +22,8 @@ export const profil = {
 
     // Du plus récent au plus ancien.
     formations: [
-        { titre: "BTS SIO, option SLAM", lieu: "Nantes", periode: "" }
+        { titre: "Bachelor SIN", lieu: "EPSI Nantes", periode: "2025 – 2028" },
+        { titre: "BTS SIO, option SLAM", lieu: "EPSI Nantes", periode: "2025 – 2027" }
     ],
     experiences: [
         // { titre: "Stage en développement web", lieu: "", periode: "", description: "" }

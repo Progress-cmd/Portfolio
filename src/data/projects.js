@@ -21,7 +21,7 @@ export const projects = [
         team: "1",
         periodLabel: "Avril 2026 → en cours",
 
-        maPart: "L'IA m'a aidé pour la recherche, le débogage et le guidage. Le code n'est pas public, et les données des captures sont masquées.",
+        maPart: "J'ai conçu l'application et écrit une partie du code, l'IA une autre. Elle m'a aussi aidé pour la recherche, le débogage et le guidage. Le code n'est pas public, et les données des captures sont masquées.",
         anecdote: "L'application s'est arrêtée un jour, et il a fallu deux semaines pour s'en apercevoir : les logs de n8n avaient rempli le disque. J'ai ensuite dû réindexer quinze jours de fichiers.",
 
         contexte: "Un logisticien stocke la marchandise de ses clients. Leurs logiciels communiquent, mais **pas en temps réel** : le client ne voit son stock qu'en partie, et en retard. Orisio comble ce manque.\n\nJ'ai commencé le projet pendant un stage de huit semaines. Je le poursuis en freelance, avec mon entreprise individuelle.",
